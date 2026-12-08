@@ -1,0 +1,135 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BCL ARENA | Live Cricket Scores, Tournaments & Match Centre</title>
+  <meta name="description" content="BCL ARENA - Live cricket scores, tournaments, teams, points tables and ball-by-ball match centre.">
+  <link href="/vendor/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/vendor/css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-bcl sticky-top">
+    <div class="container">
+      <a class="brand-mark" href="/">
+        <span class="brand-icon"><i class="bi bi-trophy-fill"></i></span>
+        <span>
+          <span class="d-block">BCL ARENA</span>
+          <span class="brand-sub">Live Scores â€¢ Tournaments â€¢ Match Centre</span>
+        </span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#live">Live</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#tournaments">Tournaments</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#matches">Matches</a></li>
+          <li class="nav-item"><a class="btn btn-sm btn-outline-navy ms-lg-2" href="/admin/login.html"><i class="bi bi-shield-lock me-1"></i>Admin</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <div class="hero-pill mb-3"><i class="bi bi-broadcast text-danger"></i> Real-time cricket scoring platform</div>
+          <h1>BCL ARENA</h1>
+          <p class="lead mb-4">Follow live scores, explore tournaments, track points tables, and manage every match from a professional admin scoring panel.</p>
+          <div class="d-flex gap-2 flex-wrap">
+            <a href="#live" class="btn btn-navy px-4"><i class="bi bi-activity me-2"></i>View Live Matches</a>
+            <a href="#tournaments" class="btn btn-outline-navy px-4">Browse Tournaments</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="panel p-4">
+            <div class="small text-uppercase fw-bold text-muted mb-2">Platform at a glance</div>
+            <div class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Live matches</span>
+              <span class="fw-bold" id="statLive">0</span>
+            </div>
+            <div class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Upcoming</span>
+              <span class="fw-bold" id="statUpcoming">0</span>
+            </div>
+            <div class="d-flex justify-content-between py-2 border-bottom">
+              <span class="text-muted">Completed</span>
+              <span class="fw-bold" id="statCompleted">0</span>
+            </div>
+            <div class="d-flex justify-content-between py-2">
+              <span class="text-muted">Tournaments</span>
+              <span class="fw-bold" id="statTournaments">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container my-4">
+    <section id="live" class="mb-5">
+      <div class="d-flex align-items-end justify-content-between gap-3 mb-3 flex-wrap">
+        <div>
+          <h2 class="section-title"><span class="text-danger me-2">â—</span>Live Matches</h2>
+          <div class="section-sub">Ball-by-ball updates from the BCL ARENA scoring desk.</div>
+        </div>
+        <button class="btn btn-sm btn-outline-navy" id="refreshBtn"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+      </div>
+      <div class="row g-3" id="liveMatches">
+        <div class="col-12"><div class="panel p-4 text-muted">Loading live matches...</div></div>
+      </div>
+    </section>
+
+    <section id="matches" class="mb-5">
+      <div class="d-flex align-items-end justify-content-between gap-3 mb-3 flex-wrap">
+        <div>
+          <h2 class="section-title">Upcoming & Recent Matches</h2>
+          <div class="section-sub">Fixtures and results across all tournaments.</div>
+        </div>
+        <div class="btn-group btn-group-sm" role="group">
+          <button type="button" class="btn btn-outline-navy active" data-filter="all">All</button>
+          <button type="button" class="btn btn-outline-navy" data-filter="upcoming">Upcoming</button>
+          <button type="button" class="btn btn-outline-navy" data-filter="completed">Completed</button>
+        </div>
+      </div>
+      <div class="row g-3" id="allMatches">
+        <div class="col-12"><div class="panel p-4 text-muted">Loading matches...</div></div>
+      </div>
+    </section>
+
+    <section id="tournaments" class="mb-4">
+      <div class="mb-3">
+        <h2 class="section-title">Tournaments</h2>
+        <div class="section-sub">Standings, fixtures, and team lineups.</div>
+      </div>
+      <div class="row g-3" id="tournamentsList">
+        <div class="col-12"><div class="panel p-4 text-muted">Loading tournaments...</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container d-flex justify-content-between gap-3 flex-wrap">
+      <div>
+        <div class="fw-bold text-dark">BCL ARENA</div>
+        <div>Professional cricket live scores and tournament management.</div>
+      </div>
+      <div class="text-md-end">
+        <div>Admin? <a href="/admin/login.html" class="text-decoration-none fw-semibold">Open scoring dashboard</a></div>
+        <div class="small text-muted mt-1">Powered by FastAPI â€¢ PostgreSQL â€¢ WebSockets</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/vendor/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,94 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login | BCL ARENA</title>
+  <link href="/vendor/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/vendor/css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="container py-4">
+      <div class="login-card">
+        <div class="text-center mb-4">
+          <a class="brand-mark justify-content-center" href="/">
+            <span class="brand-icon"><i class="bi bi-trophy-fill"></i></span>
+            <span class="text-start">
+              <span class="d-block">BCL ARENA</span>
+              <span class="brand-sub">Admin Scoring Dashboard</span>
+            </span>
+          </a>
+        </div>
+        <div class="panel">
+          <div class="panel-body p-4 p-md-4">
+            <h1 class="h4 fw-bold mb-1" style="color:var(--bcl-navy);">Owner sign in</h1>
+            <p class="small-muted mb-4">Sign in to manage teams, tournaments, and live scoring.</p>
+            <div id="loginError" class="alert alert-danger py-2 d-none"></div>
+            <form id="loginForm">
+              <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control form-control-lg" id="email" type="email" autocomplete="username" required placeholder="technical123@gmail.com">
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="password">Password</label>
+                <input class="form-control form-control-lg" id="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+              </div>
+              <button class="btn btn-navy btn-lg w-100" type="submit" id="loginBtn">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Sign in
+              </button>
+            </form>
+            <div class="mt-3 small-muted text-center">
+              Public site: <a href="/" class="text-decoration-none fw-semibold">Back to BCL ARENA</a>
+            </div>
+          </div>
+        </div>
+        <p class="small-muted text-center mt-3 mb-0">Use the admin credentials created by <code>python -m app.seed_admin</code>.</p>
+      </div>
+    </div>
+  </div>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script>
+    // Redirect if already logged in
+    (async function() {
+      const token = getToken();
+      if (!token) return;
+      try {
+        const apiBase = (window.BCL_CONFIG && window.BCL_CONFIG.API_BASE ? window.BCL_CONFIG.API_BASE.replace(/\/$/, '') : '');
+        const res = await fetch(apiBase + '/api/auth/me', { headers: { 'Authorization': `Bearer ${token}` } });
+        if (res.ok) window.location.href = '/admin/';
+      } catch (_) {}
+    })();
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('loginError');
+      const btn = document.getElementById('loginBtn');
+      errEl.classList.add('d-none');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      try {
+        const data = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            email: document.getElementById('email').value.trim(),
+            password: document.getElementById('password').value
+          })
+        });
+        setAuth(data.access_token, data.admin_name, data.email);
+        window.location.href = '/admin/';
+      } catch (err) {
+        errEl.textContent = err.message || 'Login failed';
+        errEl.classList.remove('d-none');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-box-arrow-in-right me-2"></i>Sign in';
+      }
+    });
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,261 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | BCL ARENA</title>
+  <link href="/vendor/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/vendor/css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <div class="admin-shell">
+    <div class="container-fluid">
+      <div class="row">
+        <aside class="col-lg-2 admin-sidebar p-3 p-lg-4">
+          <a class="brand-mark mb-4" href="/">
+            <span class="brand-icon"><i class="bi bi-trophy-fill"></i></span>
+            <span>
+              <span class="d-block">BCL ARENA</span>
+              <span class="brand-sub">Admin Dashboard</span>
+            </span>
+          </a>
+          <div class="small-muted mb-3">Signed in as <span class="fw-semibold text-dark" id="adminName">Admin</span></div>
+          <nav class="nav flex-column admin-nav" id="adminNav">
+            <a class="nav-link active" href="#" data-view="dashboard"><i class="bi bi-grid me-2"></i>Dashboard</a>
+            <a class="nav-link" href="#" data-view="teams"><i class="bi bi-people me-2"></i>Teams</a>
+            <a class="nav-link" href="#" data-view="players"><i class="bi bi-person-badge me-2"></i>Players</a>
+            <a class="nav-link" href="#" data-view="tournaments"><i class="bi bi-trophy me-2"></i>Tournaments</a>
+            <a class="nav-link" href="#" data-view="matches"><i class="bi bi-calendar2-event me-2"></i>Matches</a>
+            <a class="nav-link" href="#" data-view="scoring"><i class="bi bi-broadcast me-2"></i>Live Scoring</a>
+          </nav>
+          <hr>
+          <div class="d-grid gap-2">
+            <a class="btn btn-outline-navy btn-sm" href="/" target="_blank"><i class="bi bi-box-arrow-up-right me-1"></i>Open Public Site</a>
+            <button class="btn btn-light btn-sm border" id="logoutBtn"><i class="bi bi-box-arrow-right me-1"></i>Logout</button>
+          </div>
+        </aside>
+
+        <main class="col-lg-10 admin-content">
+          <div id="alertBox" class="alert d-none" role="alert"></div>
+
+          <!-- DASHBOARD -->
+          <section id="view-dashboard" class="admin-view">
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-3">
+              <div>
+                <h1 class="h3 fw-bold mb-0" style="color:var(--bcl-navy);">Control Room</h1>
+                <div class="small-muted">Manage your cricket platform and score matches live.</div>
+              </div>
+              <button class="btn btn-outline-navy btn-sm" id="refreshDashboardBtn"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+            </div>
+            <div class="row g-3 mb-4">
+              <div class="col-md-3"><div class="panel p-3"><div class="metric-label">Teams</div><div class="metric-value" id="dTeams">0</div></div></div>
+              <div class="col-md-3"><div class="panel p-3"><div class="metric-label">Players</div><div class="metric-value" id="dPlayers">0</div></div></div>
+              <div class="col-md-3"><div class="panel p-3"><div class="metric-label">Tournaments</div><div class="metric-value" id="dTournaments">0</div></div></div>
+              <div class="col-md-3"><div class="panel p-3"><div class="metric-label">Live Matches</div><div class="metric-value text-danger" id="dLive">0</div></div></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="section-title fs-5 mb-0">Recent Matches</h2>
+                <button class="btn btn-sm btn-navy" onclick="showView('matches')">Manage Matches</button>
+              </div>
+              <div class="panel-body" id="dashboardMatches"><div class="text-muted">Loading...</div></div>
+            </div>
+          </section>
+
+          <!-- TEAMS -->
+          <section id="view-teams" class="admin-view d-none">
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-3">
+              <div><h1 class="h3 fw-bold mb-0" style="color:var(--bcl-navy);">Teams</h1><div class="small-muted">Create and manage teams.</div></div>
+            </div>
+            <div class="row g-4">
+              <div class="col-lg-4">
+                <div class="panel">
+                  <div class="panel-header"><h2 class="section-title fs-6 mb-0">Add / Edit Team</h2></div>
+                  <div class="panel-body">
+                    <form id="teamForm">
+                      <input type="hidden" id="teamId">
+                      <div class="mb-2"><label class="form-label">Team name</label><input class="form-control" id="teamName" required></div>
+                      <div class="mb-2"><label class="form-label">Short name</label><input class="form-control" id="teamShort" maxlength="20" required placeholder="e.g. BCL"></div>
+                      <div class="mb-2"><label class="form-label">City (optional)</label><input class="form-control" id="teamCity"></div>
+                      <div class="mb-3">
+                        <label class="form-label">Team logo (optional)</label>
+                        <input class="form-control" id="teamLogoFile" type="file" accept="image/*">
+                        <input type="hidden" id="teamLogo">
+                        <div class="mt-2 d-flex align-items-center gap-2">
+                          <img id="teamLogoPreview" src="" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid #dbe3ef;display:none;">
+                          <small class="text-muted" id="teamLogoFileName">No photo selected</small>
+                        </div>
+                      </div>
+                      <div class="d-flex gap-2">
+                        <button class="btn btn-navy" type="submit">Save Team</button>
+                        <button class="btn btn-light border" type="button" id="teamFormReset">Clear</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-8">
+                <div class="panel">
+                  <div class="panel-header"><h2 class="section-title fs-6 mb-0">All Teams</h2></div>
+                  <div class="panel-body" id="teamsList">Loading...</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PLAYERS -->
+          <section id="view-players" class="admin-view d-none">
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-3">
+              <div><h1 class="h3 fw-bold mb-0" style="color:var(--bcl-navy);">Players</h1><div class="small-muted">Manage player profiles for each team.</div></div>
+            </div>
+            <div class="row g-4">
+              <div class="col-lg-4">
+                <div class="panel">
+                  <div class="panel-header"><h2 class="section-title fs-6 mb-0">Add / Edit Player</h2></div>
+                  <div class="panel-body">
+                    <form id="playerForm">
+                      <input type="hidden" id="playerId">
+                      <div class="mb-2"><label class="form-label">Team</label><select class="form-select" id="playerTeam" required></select></div>
+                      <div class="mb-2"><label class="form-label">Player name</label><input class="form-control" id="playerName" required></div>
+                      <div class="mb-2"><label class="form-label">Role</label>
+                        <select class="form-select" id="playerRole">
+                          <option value="">Select role</option>
+                          <option>Batsman</option><option>Bowler</option><option>All-rounder</option><option>Wicket-keeper</option>
+                        </select>
+                      </div>
+                      <div class="mb-2"><label class="form-label">Jersey # (optional)</label><input class="form-control" id="playerJersey" type="number" min="0"></div>
+                      <div class="mb-3">
+                        <label class="form-label">Player photo (optional)</label>
+                        <input class="form-control" id="playerPhotoFile" type="file" accept="image/*">
+                        <input type="hidden" id="playerPhoto">
+                        <div class="mt-2 d-flex align-items-center gap-2">
+                          <img id="playerPhotoPreview" src="" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid #dbe3ef;display:none;">
+                          <small class="text-muted" id="playerPhotoFileName">No photo selected</small>
+                        </div>
+                      </div>
+                      <div class="d-flex gap-2">
+                        <button class="btn btn-navy" type="submit">Save Player</button>
+                        <button class="btn btn-light border" type="button" id="playerFormReset">Clear</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-8">
+                <div class="panel">
+                  <div class="panel-header">
+                    <h2 class="section-title fs-6 mb-0">Players</h2>
+                    <select class="form-select form-select-sm" id="playersTeamFilter" style="max-width:260px;"></select>
+                  </div>
+                  <div class="panel-body" id="playersList">Loading...</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TOURNAMENTS -->
+          <section id="view-tournaments" class="admin-view d-none">
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-3">
+              <div><h1 class="h3 fw-bold mb-0" style="color:var(--bcl-navy);">Tournaments</h1><div class="small-muted">Create tournaments and assign teams.</div></div>
+            </div>
+            <div class="row g-4">
+              <div class="col-lg-4">
+                <div class="panel">
+                  <div class="panel-header"><h2 class="section-title fs-6 mb-0">Add / Edit Tournament</h2></div>
+                  <div class="panel-body">
+                    <form id="tournamentForm">
+                      <input type="hidden" id="tournamentId">
+                      <div class="mb-2"><label class="form-label">Name</label><input class="form-control" id="tName" required></div>
+                      <div class="row g-2 mb-2">
+                        <div class="col-6"><label class="form-label">Season</label><input class="form-control" id="tSeason" placeholder="2026"></div>
+                        <div class="col-6"><label class="form-label">Format</label><select class="form-select" id="tFormat"><option>T20</option><option>ODI</option><option>T10</option><option>Test</option><option>Custom</option></select></div>
+                      </div>
+                      <div class="row g-2 mb-2">
+                        <div class="col-6"><label class="form-label">Start date</label><input type="date" class="form-control" id="tStart"></div>
+                        <div class="col-6"><label class="form-label">End date</label><input type="date" class="form-control" id="tEnd"></div>
+                      </div>
+                      <div class="mb-2"><label class="form-label">Venue</label><input class="form-control" id="tVenue"></div>
+                      <div class="mb-2"><label class="form-label">Status</label><select class="form-select" id="tStatus"><option value="upcoming">Upcoming</option><option value="ongoing">Ongoing</option><option value="completed">Completed</option></select></div>
+                      <div class="mb-3"><label class="form-label">Teams (hold Ctrl/Cmd to multi-select)</label><select class="form-select" id="tTeams" multiple size="6"></select></div>
+                      <div class="d-flex gap-2">
+                        <button class="btn btn-navy" type="submit">Save Tournament</button>
+                        <button class="btn btn-light border" type="button" id="tournamentFormReset">Clear</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-8">
+                <div class="panel">
+                  <div class="panel-header"><h2 class="section-title fs-6 mb-0">All Tournaments</h2></div>
+                  <div class="panel-body" id="tournamentsListAdmin">Loading...</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- MATCHES -->
+          <section id="view-matches" class="admin-view d-none">
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-3">
+              <div><h1 class="h3 fw-bold mb-0" style="color:var(--bcl-navy);">Matches</h1><div class="small-muted">Create fixtures and open the scoring console.</div></div>
+            </div>
+            <div class="row g-4">
+              <div class="col-lg-4">
+                <div class="panel">
+                  <div class="panel-header"><h2 class="section-title fs-6 mb-0">Create Match</h2></div>
+                  <div class="panel-body">
+                    <form id="matchForm">
+                      <div class="mb-2"><label class="form-label">Tournament (optional)</label><select class="form-select" id="mTournament"><option value="">No tournament</option></select></div>
+                      <div class="mb-2"><label class="form-label">Team A</label><select class="form-select" id="mTeamA" required></select></div>
+                      <div class="mb-2"><label class="form-label">Team B</label><select class="form-select" id="mTeamB" required></select></div>
+                      <div class="mb-2"><label class="form-label">Venue</label><input class="form-control" id="mVenue"></div>
+                      <div class="mb-2"><label class="form-label">Start time</label><input type="datetime-local" class="form-control" id="mStart"></div>
+                      <div class="mb-3"><label class="form-label">Overs limit</label><input type="number" class="form-control" id="mOvers" value="20" min="1" max="90"></div>
+                      <button class="btn btn-navy" type="submit">Create Match</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-8">
+                <div class="panel">
+                  <div class="panel-header"><h2 class="section-title fs-6 mb-0">All Matches</h2></div>
+                  <div class="panel-body" id="matchesListAdmin">Loading...</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SCORING -->
+          <section id="view-scoring" class="admin-view d-none">
+            <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-3">
+              <div>
+                <h1 class="h3 fw-bold mb-0" style="color:var(--bcl-navy);">Live Scoring</h1>
+                <div class="small-muted">Mobile-friendly ball-by-ball scoring console.</div>
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <select class="form-select form-select-sm" id="scoreMatchSelect" style="min-width:260px;"></select>
+                <button class="btn btn-sm btn-outline-navy" id="refreshScoreBtn"><i class="bi bi-arrow-clockwise"></i></button>
+              </div>
+            </div>
+
+            <div id="scoringArea">
+              <div class="panel p-4 text-muted">Select a match to start scoring.</div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/admin/js/admin.js?v=20261208d"></script>
+</body>
+</html>
+
+
+
+
+
