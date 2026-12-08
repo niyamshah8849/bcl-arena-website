@@ -1,4 +1,5 @@
-const API_BASE = (window.BCL_CONFIG && window.BCL_CONFIG.API_BASE ? window.BCL_CONFIG.API_BASE.replace(/\/$/, '') : '');
+const configuredApiBase = window.BCL_CONFIG && window.BCL_CONFIG.API_BASE;
+const API_BASE = (configuredApiBase || window.location.origin).replace(/\/$/, '');
 
 async function apiFetch(path, options = {}) {
   const res = await fetch(API_BASE + path, {

@@ -12,5 +12,8 @@ This project is a FastAPI + PostgreSQL app. Vercel is best for the frontend/stat
 ## Option 2: Full app on a Python host
 Deploy the whole repo to Render/Railway/Fly.io and run uvicorn. This keeps API + UI + WebSockets together (simplest).
 
+## Vercel backend uploads
+The API stores image uploads in Vercel Blob when `VERCEL=1`. Create a **public** Blob store and connect it to the backend Vercel project so `BLOB_STORE_ID` and Vercel OIDC credentials are available. The Python SDK dependency is installed from `backend/requirements.txt`. Without a connected store, the upload endpoint returns HTTP 503; local development continues to save files under `frontend/uploads`.
+
 ## Local (no network UI issue fixed)
 Bootstrap/icons are now bundled locally under rontend/vendor, so the UI works without internet.
